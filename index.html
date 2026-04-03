@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Page</title>
+    <style>
+        @font-face {
+            font-family: mainFont;
+            src: url("{{ url_for('static', filename='Thesead.otf') }}") format("opentype");
+        }
+        *{
+            margin: 0;
+            padding:0;
+            letter-spacing: 1px;
+        }
+        html{
+            scroll-behavior: smooth;
+        }
+        body{
+            width: 90%;
+            margin: auto;
+        }
+        #container{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        #container h1{
+            font-family: mainFont;
+            font-size: 40px;
+            margin:0px 0px 25px 0px;
+        }
+        #container h2{
+            font-family: mainFont;
+            font-size: 20px;
+            margin:0px 0px 25px 0px;
+            color: rgba(0, 0, 0, 0.757);
+        }
+        #container p{
+            font-family: mainFont;
+            font-size: 12px;
+            color: red;
+            margin: -10px 0px;
+        }
+        #container button{
+            font-family: mainFont;
+            border:none;
+            padding:10px 20px;
+            color: white;
+            background-color: black;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        #container button:hover{
+            background-color: rgba(0, 0, 0, 0.762);
+            transition: .5s;
+        }
+        #container form{
+            display: flex;
+            flex-direction: column;
+            gap:21px;
+        }
+        #container form label{
+            font-family: mainFont;
+            border:none;
+            padding:10px 10px;
+            color: white;
+            background-color: black;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        #container form input{
+            border:solid rgba(0, 0, 0, 0.26) 1px;
+            padding:10px 20px;
+        }
+        footer{
+            text-align: center;
+            font-family: mainFont;
+            color: grey;
+            margin-bottom: 10px;
+            pointer-events: none;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h1>find out who unfollowed you 💀</h1>
+        <h2>no login. no app. just results.</h2>
+        <a href="#1"><button>start</button></a>
+    </div>
+
+    <div id="1"></div>
+
+    <div id="container">
+        <h1>step 1</h1>
+        <h2>Settings → Accounts Center → Your information → export data</h2>
+        <a href="#2"><button>step 2</button></a>
+    </div>
+    
+    <div id="2"></div>
+
+    <div id="container"> 
+        <h1>step 2</h1>
+        <h2>customize information : friends and followers (ONLY)</h2>
+        <h2>date range : All Time</h2>
+        <h2>format : json</h2>
+        <h2>media quality : low quality</h2>
+        <a href="#3"><button>step 3</button></a>
+    </div>
+    
+    <div id="3"></div>
+
+    <div id="container">
+        <h1>step 3</h1>
+        <h2>start export and wait for completion ( save somewhere safe! )</h2>
+        <a href="#4"><button>step 4</button></a>
+    </div>
+    
+    <div id="4"></div>
+
+    <div id="container">
+        <h1>step 4</h1>
+        <h2>open the files app and click on the downloaded zip file.</h2>
+        <a href="#5"><button>step 5</button></a>
+    </div>
+
+    <div id="5"></div>
+
+    <div id="container">
+        <h1>step 5</h1>
+        <h2>once downloaded, upload "connections" folder</h2>
+        <form id="uploadForm" action="/uploadFolder" method="post" enctype="multipart/form-data">
+            <label class="upload-box">📁upload
+                <input type="file" name="userFiles" webkitdirectory multiple hidden required>
+            </label>
+            {% if error %}
+            <p>wrong folder</p>
+            {% endif %}
+            <button type="submit">See results</button>
+        </form>
+    </div>
+
+    <!-- Contact Form-->
+    <div id="container">
+        <h1>Contact Form</h1>
+        <h2>Message me with any and all questions or bugs.</h2>
+        <form action="/contactForm" method="post">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="text" name="userMessage" placeholder="Message" required>
+            <button type="submit">Send Message</button>
+            {% if contactMessageSent %}
+            <p style="color:green;margin-top: -10px;">Message Sent</p>
+            {% endif %}
+        </form>    
+    </div>
+
+    <footer>We don't store or share any data.</footer>
+</body>
+</html>

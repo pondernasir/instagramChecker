@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results</title>
+    <style>
+        @font-face {
+            font-family: mainFont;
+            src: url("{{ url_for('static', filename='Thesead.otf') }}") format("opentype");
+        }
+        body{
+            width: 90%;
+            margin: 150px auto 25px auto;
+            text-align: center;
+            font-family: mainFont;
+            overflow-x: hidden;
+        }
+        html{
+            overflow-x: hidden;
+        }
+        h1{
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        h2{
+            font-size: 15px;
+            margin-top: -15px;
+            color: rgba(0, 0, 0, 0.7);
+        }
+        p{
+            font-size: 20px;
+            margin: 10px 0;
+        }
+        footer{
+            text-align: center;
+            color: grey;
+            margin-top: 50px;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Demo results ({{ users|length }})</h1>
+    <h2>Beta Testing</h2>
+
+    {% if users %}
+        {% for user in users %}
+            <p>{{ user }}</p>
+        {% endfor %}
+    {% else %}
+        <p>No users found</p>
+    {% endif %}
+
+    <footer>We don't store or share any data.</footer>
+</body>
+</html>
