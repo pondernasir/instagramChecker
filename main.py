@@ -62,7 +62,7 @@ def uploadFolder():
 def contactForm():
     username = request.form.get("username")
     userMessage = request.form.get("userMessage")
-    #send_text(f"User: {username} - {userMessage}")
+    send_text(f"User: {username} - {userMessage}")
     return render_template("index.html",contactMessageSent=True)
 
 port = int(os.environ.get("PORT", 10000))  # ✅ added
